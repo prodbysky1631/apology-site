@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+overflow:hidden;
+text-align:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+.page{
+display:none;
+height:100vh;
+width:100vw;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+animation:fadeIn 0.8s ease;
+}
+
+.active{display:flex;}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(15px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{color:white;text-shadow:0 0 15px black;}
+p{color:white;max-width:600px;}
+
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-size:1rem;
+transition:0.3s;
+}
+
+.primary{background:#ff4d6d;color:white;}
+.secondary{background:white;}
+
+.heart{
+position:absolute;
+bottom:-50px;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+.broken{
+position:absolute;
+font-size:50px;
+animation:shake 1s infinite;
+}
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-10px);}
+50%{transform:translateX(10px);}
+75%{transform:translateX(-10px);}
+100%{transform:translateX(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page active" id="startPage">
+<h1>Click to Continue</h1>
+<button class="primary" onclick="start()">Continue</button>
+</div>
+
+<div class="page" id="apologyPage">
+<p>
+Before i start, i just wanna tell you, this is not some AI slop paragraph, this is everything i've wanted to tell you since the start. First of all i'm sorry, we both know I have not been giving you the attention and love you deserve and i'm highly apologetic for it. The truth is, I actually don't have a single idea of what to do now, past few months. alot of things are going inside my head which are pretty much too overwhelming to talk about, atleast for me. Now dont get started about "I don't expect it" and all, I know you expect it, and i've been failing to do so. I want you to keep those expectations, everyone should. I dont know if you know this or not, but you are the first person to ever make me feel so happy and alive again. Before you, no one and I mean NO ONE ever tingled me so much, growing up as the third child, I never showed much interest in anything because no one interested in me, but after that, you are the first thing that has ever caught my attention. Now, I'm failing to give it back to you, you know i had no one before you, so I actually have no idea what to do and I'm mostly scared to do anything because I don't whether you'll like it or not. I know it is very justified for you to be upset now, but i promise you not anymore, I've promised you before and I failed, but now I ask you: 
+
+ONE LAST CHANCE?
+</p>
+<button class="primary" onclick="forgive()">Forgive Me</button>
+<button class="secondary" id="leaveBtn">Leave Me</button>
+</div>
+
+<div class="page" id="reallyPage">
+<h1>Really?? 🥺</h1>
+<button class="primary" onclick="finalThank()">Yes</button>
+<button class="secondary" onclick="go('apologyPage')">No</button>
+</div>
+
+<div class="page" id="finalPage">
+<h1 id="finalText"></h1>
+</div>
+
+<script>
+
+const scriptURL="https://script.google.com/macros/s/AKfycbywbJOEJGkzn4vQ30Vhd13ErLV9kmDOTv29rRjUItsBF5xsEGwgj_eUAxNEshwm2nTbVA/exec";
+const music=document.getElementById("music");
+let escapeCount=0;
+const leaveBtn=document.getElementById("leaveBtn");
+
+/* Music fade-in */
+function start(){
+go("apologyPage");
+music.volume=0;
+music.play();
+let fade=setInterval(()=>{
+if(music.volume<1){
+music.volume+=0.05;
+}else{clearInterval(fade);}
+},200);
+log("Start");
+}
+
+function go(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+log("Navigate: "+id);
+}
+
+function forgive(){
+heartBurst();
+log("Forgive Clicked");
+setTimeout(()=>go("reallyPage"),1000);
+}
+
+function finalThank(){
+document.getElementById("finalText").innerText="Thank Youuu ❤️😭";
+go("finalPage");
+log("Forgiven");
+}
+
+leaveBtn.addEventListener("mouseover",runAway);
+leaveBtn.addEventListener("touchstart",runAway);
+
+function runAway(){
+if(escapeCount<5){
+escapeCount++;
+leaveBtn.style.position="absolute";
+leaveBtn.style.top=Math.random()*80+"vh";
+leaveBtn.style.left=Math.random()*80+"vw";
+log("Leave Escape "+escapeCount);
+}else{
+leaveBtn.onclick=leaveClick;
+}
+}
+
+function leaveClick(){
+heartBreak();
+document.getElementById("finalText").innerText="Please Think Again 💔";
+go("finalPage");
+log("Leave Final Click");
+}
+
+/* Floating hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+20)+"px";
+h.style.animationDuration=(Math.random()*3+4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},400);
+
+/* Heart burst */
+function heartBurst(){
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.style.position="absolute";
+h.style.left="50%";
+h.style.top="50%";
+h.style.fontSize="30px";
+h.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*300-150}px)`;
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+}
+}
+
+/* Heartbreak */
+function heartBreak(){
+let b=document.createElement("div");
+b.className="broken";
+b.innerHTML="💔";
+b.style.top="40%";
+b.style.left="45%";
+document.body.appendChild(b);
+}
+
+/* REAL Tracking */
+function log(action){
+fetch(scriptURL,{
+method:"POST",
+body:JSON.stringify({
+action:action,
+device:/Mobi/.test(navigator.userAgent)?"Mobile":"Desktop",
+userAgent:navigator.userAgent
+})
+});
+}
+
+</script>
+</body>
+</html>
